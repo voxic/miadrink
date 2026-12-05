@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Mias Cocktail Club. Drink pretty, laugh loudly ... leave with something shiny.">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Drinklista 2">
+    <meta name="apple-mobile-web-app-title" content="Mias Cocktail Club">
     <meta name="theme-color" content="#0f0f0f">
-    <title>Drinklista 2</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f0f'/%3E%3Cpath fill='%23d4a853' d='M8 10h48L32 40 8 10z'/%3E%3Cpath fill='%23d4a853' d='M29 40h6v12h-6z'/%3E%3Cpath fill='%23d4a853' d='M18 52h28v4H18z'/%3E%3C/svg%3E">
+    <title>Mias Cocktail Club</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --gold: #d4a853;
@@ -21,10 +23,8 @@
             --bg-card: #1f1f1f;
             --bg-card-hover: #2a2a2a;
             --text-primary: #f5f5f5;
-            --text-secondary: #a0a0a0;
-            --text-muted: #666;
-            --emerald: #10b981;
-            --emerald-soft: rgba(16, 185, 129, 0.15);
+            --text-secondary: #c2c2c2;
+            --text-muted: #9a9a9a;
             --border: rgba(212, 168, 83, 0.2);
             --border-hover: rgba(212, 168, 83, 0.5);
         }
@@ -39,10 +39,13 @@
             font-size: 16px;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            color-scheme: dark;
         }
 
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', 'Avenir Next', system-ui, sans-serif;
             background: var(--bg-primary);
             color: var(--text-primary);
             min-height: 100vh;
@@ -50,73 +53,83 @@
             overflow-x: hidden;
         }
 
-        /* Subtle background texture */
         body::before {
             content: '';
             position: fixed;
             inset: 0;
-            background: 
-                radial-gradient(ellipse at 20% 0%, rgba(212, 168, 83, 0.03) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 100%, rgba(212, 168, 83, 0.02) 0%, transparent 50%);
+            background:
+                radial-gradient(ellipse at 20% 0%, rgba(212, 168, 83, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 100%, rgba(212, 168, 83, 0.035) 0%, transparent 46%);
             pointer-events: none;
             z-index: 0;
         }
 
-        /* Header */
+        ::selection {
+            background: rgba(212, 168, 83, 0.35);
+            color: #fff;
+        }
+
         header {
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(15, 15, 15, 0.95);
+            background: rgba(15, 15, 15, 0.94);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
-            padding: 1.5rem 1.25rem 1.25rem;
+            padding: 1.2rem 0.9rem 0.95rem;
         }
 
         .logo {
             text-align: center;
-            margin-bottom: 1.25rem;
+            margin-bottom: 0.95rem;
         }
 
         .logo h1 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2.5rem;
-            font-weight: 400;
+            font-family: 'Cormorant Garamond', Palatino, Georgia, serif;
+            font-size: clamp(1.7rem, 7.4vw, 2.85rem);
+            font-weight: 500;
             color: var(--gold);
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
+            letter-spacing: 0.035em;
+            line-height: 1.05;
         }
 
-        .logo span {
-            display: block;
-            font-family: 'Outfit', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 300;
-            color: var(--text-muted);
-            letter-spacing: 0.3em;
-            margin-top: 0.25rem;
+        .tagline {
+            font-family: 'Cormorant Garamond', Palatino, Georgia, serif;
+            font-style: italic;
+            font-weight: 500;
+            font-size: 1.05rem;
+            line-height: 1.4;
+            color: #d4d4d4;
+            margin: 0.55rem auto 0;
+            max-width: 18rem;
         }
 
-        /* Filter tabs */
+        .tagline .shiny {
+            color: var(--gold-light);
+        }
+
         .filters {
             display: flex;
             justify-content: center;
-            gap: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.45rem;
         }
 
         .filter-btn {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', system-ui, sans-serif;
             font-size: 0.8rem;
             font-weight: 500;
-            padding: 0.6rem 1.25rem;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
             border: 1px solid var(--border);
             border-radius: 100px;
             background: transparent;
             color: var(--text-secondary);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
             letter-spacing: 0.02em;
+            touch-action: manipulation;
         }
 
         .filter-btn:hover {
@@ -130,65 +143,74 @@
             color: var(--bg-primary);
         }
 
-        .filter-btn.active-sour {
-            background: #f59e0b;
-            border-color: #f59e0b;
-            color: white;
+        .filter-btn:focus-visible,
+        .drink-card:focus-visible,
+        .close-btn:focus-visible {
+            outline: 2px solid var(--gold-light);
+            outline-offset: 3px;
         }
 
-        .filter-btn.active-tropical {
-            background: #ec4899;
-            border-color: #ec4899;
-            color: white;
-        }
-
-        .filter-btn.active-coffee {
-            background: #78350f;
-            border-color: #78350f;
-            color: white;
-        }
-
-        /* Main content */
         main {
-            padding: 1.25rem;
-            padding-bottom: 3rem;
+            width: min(800px, 100%);
+            margin: 0 auto;
+            padding: 1.15rem 1rem 2.75rem;
             position: relative;
             z-index: 1;
         }
 
-        .drinks-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-            max-width: 600px;
-            margin: 0 auto;
+        .section-label {
+            font-family: 'Outfit', system-ui, sans-serif;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            text-align: center;
+            margin: 0.15rem 0 0.8rem;
         }
 
-        /* Drink card */
+        .menu-section + .poster-divider {
+            margin-top: 1.35rem;
+        }
+
+        .poster-divider {
+            color: var(--gold);
+            width: min(16rem, 70%);
+            margin: 0 auto 1.2rem;
+            opacity: 0.9;
+        }
+
+        .poster-divider svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .drinks-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.85rem;
+        }
+
         .drink-card {
             background: var(--bg-card);
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.06);
             border-radius: 1rem;
-            padding: 1.25rem;
+            padding: 1.05rem 1.1rem 1.1rem;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
             position: relative;
             overflow: hidden;
             animation: fadeInUp 0.5s ease backwards;
+            animation-delay: calc(var(--i, 0) * 0.045s);
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: rgba(212, 168, 83, 0.22);
         }
-
-        .drink-card:nth-child(1) { animation-delay: 0.05s; }
-        .drink-card:nth-child(2) { animation-delay: 0.1s; }
-        .drink-card:nth-child(3) { animation-delay: 0.15s; }
-        .drink-card:nth-child(4) { animation-delay: 0.2s; }
-        .drink-card:nth-child(5) { animation-delay: 0.25s; }
-        .drink-card:nth-child(6) { animation-delay: 0.3s; }
-        .drink-card:nth-child(7) { animation-delay: 0.35s; }
 
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(20px);
+                transform: translateY(16px);
             }
             to {
                 opacity: 1;
@@ -204,40 +226,41 @@
             right: 0;
             height: 3px;
             background: var(--card-accent, var(--gold));
-            opacity: 0;
-            transition: opacity 0.3s ease;
         }
 
-        .drink-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--border-hover);
-            background: var(--bg-card-hover);
+        .drink-card.freestyle {
+            border-style: dashed;
+            border-color: rgba(212, 168, 83, 0.45);
         }
 
-        .drink-card:hover::before {
-            opacity: 1;
+        @media (hover: hover) and (pointer: fine) {
+            .drink-card:hover {
+                transform: translateY(-2px);
+                border-color: var(--border-hover);
+                background: var(--bg-card-hover);
+            }
         }
 
         .drink-card:active {
-            transform: scale(0.98);
+            transform: scale(0.985);
         }
 
         .card-header {
             display: flex;
             align-items: flex-start;
-            gap: 0.875rem;
-            margin-bottom: 0.75rem;
+            gap: 0.85rem;
+            margin-bottom: 0.7rem;
         }
 
         .drink-color {
-            width: 2.75rem;
-            height: 2.75rem;
+            width: 2.7rem;
+            height: 2.7rem;
             border-radius: 50%;
             flex-shrink: 0;
-            box-shadow: 
-                inset 0 -8px 16px rgba(0,0,0,0.3),
-                inset 0 4px 8px rgba(255,255,255,0.2),
-                0 4px 12px rgba(0,0,0,0.3);
+            box-shadow:
+                inset 0 -8px 16px rgba(0, 0, 0, 0.3),
+                inset 0 4px 8px rgba(255, 255, 255, 0.22),
+                0 4px 12px rgba(0, 0, 0, 0.3);
             position: relative;
         }
 
@@ -248,7 +271,7 @@
             left: 25%;
             width: 30%;
             height: 20%;
-            background: rgba(255,255,255,0.4);
+            background: rgba(255, 255, 255, 0.4);
             border-radius: 50%;
             filter: blur(2px);
         }
@@ -258,57 +281,105 @@
             min-width: 0;
         }
 
-        .card-title h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.25rem;
+        .card-title h3 {
+            font-family: 'Cormorant Garamond', Palatino, Georgia, serif;
+            font-size: clamp(1.35rem, 5vw, 1.55rem);
             font-weight: 600;
             color: var(--text-primary);
-            line-height: 1.2;
-            margin-bottom: 0.375rem;
+            line-height: 1.12;
+            margin-bottom: 0.35rem;
+            text-wrap: balance;
         }
 
         .category-badge {
             display: inline-flex;
             align-items: center;
-            gap: 0.25rem;
-            font-size: 0.65rem;
-            font-weight: 500;
-            padding: 0.2rem 0.5rem;
+            font-size: 0.68rem;
+            font-weight: 600;
+            padding: 0.2rem 0.55rem;
             border-radius: 100px;
-            letter-spacing: 0.02em;
-        }
-
-        .badge-sour {
-            background: rgba(245, 158, 11, 0.15);
-            color: #f59e0b;
-        }
-
-        .badge-tropical {
-            background: rgba(236, 72, 153, 0.15);
-            color: #ec4899;
-        }
-
-        .badge-coffee {
-            background: rgba(120, 53, 15, 0.25);
-            color: #d97706;
-        }
-
-        .badge-classic {
-            background: rgba(212, 168, 83, 0.15);
-            color: var(--gold);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            background: color-mix(in srgb, var(--badge-color, var(--gold)) 18%, transparent);
+            color: var(--badge-color, var(--gold));
         }
 
         .card-ingredients {
-            font-size: 0.8rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
-            line-height: 1.5;
+            line-height: 1.45;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
 
-        /* Modal overlay */
+        .bar-section {
+            margin-top: 1.6rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(212, 168, 83, 0.18);
+        }
+
+        .bar-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .bar-heading h2 {
+            font-family: 'Cormorant Garamond', Palatino, Georgia, serif;
+            font-size: 1.7rem;
+            font-weight: 500;
+            color: var(--gold);
+            letter-spacing: 0.04em;
+        }
+
+        .bar-glass {
+            width: 1.85rem;
+            height: 2.1rem;
+            color: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .bar-list {
+            list-style: none;
+            max-width: 16.5rem;
+            margin: 0 auto;
+        }
+
+        .bar-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.72rem 0.15rem;
+            border-bottom: 1px solid rgba(212, 168, 83, 0.16);
+            font-family: 'Cormorant Garamond', Palatino, Georgia, serif;
+            font-size: 1.45rem;
+            letter-spacing: 0.01em;
+        }
+
+        .bar-list li:last-child {
+            border-bottom: none;
+        }
+
+        .bar-dot {
+            width: 0.72rem;
+            height: 0.72rem;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow:
+                inset 0 -3px 5px rgba(0, 0, 0, 0.28),
+                inset 0 2px 3px rgba(255, 255, 255, 0.28);
+        }
+
+        .noscript {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 2rem 1rem;
+        }
+
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -319,10 +390,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 1.5rem;
+            padding: 1rem;
             opacity: 0;
             visibility: hidden;
-            transition: all 0.3s ease;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
         }
 
         .modal-overlay.active {
@@ -335,12 +406,15 @@
             border-radius: 1.5rem;
             width: 100%;
             max-width: 440px;
-            max-height: calc(100vh - 3rem);
-            max-height: calc(100dvh - 3rem);
+            max-height: calc(100vh - 2rem);
+            max-height: calc(100dvh - 2rem);
             overflow-y: auto;
-            transform: scale(0.9) translateY(20px);
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            transform: scale(0.94) translateY(16px);
             transition: transform 0.3s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 168, 83, 0.28);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
         }
 
         .modal-overlay.active .modal {
@@ -348,7 +422,7 @@
         }
 
         .modal-header {
-            padding: 2rem 1.5rem 1.5rem;
+            padding: 1.45rem 1.15rem 1.2rem;
             position: relative;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
@@ -366,20 +440,22 @@
 
         .close-btn {
             position: absolute;
-            top: 1rem;
-            right: 1rem;
-            width: 2.5rem;
-            height: 2.5rem;
+            top: 0.75rem;
+            right: 0.75rem;
+            width: 2.75rem;
+            height: 2.75rem;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.1);
             border: none;
             color: var(--text-secondary);
-            font-size: 1.25rem;
+            font-size: 1.45rem;
+            line-height: 1;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background 0.2s ease, color 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
+            touch-action: manipulation;
         }
 
         .close-btn:hover {
@@ -390,18 +466,19 @@
         .modal-drink-info {
             display: flex;
             align-items: center;
-            gap: 1.25rem;
+            gap: 1rem;
+            padding-right: 2.6rem;
         }
 
         .modal-drink-color {
-            width: 4.5rem;
-            height: 4.5rem;
+            width: 4rem;
+            height: 4rem;
             border-radius: 50%;
             flex-shrink: 0;
-            box-shadow: 
-                inset 0 -12px 24px rgba(0,0,0,0.35),
-                inset 0 6px 12px rgba(255,255,255,0.25),
-                0 8px 24px rgba(0,0,0,0.4);
+            box-shadow:
+                inset 0 -12px 24px rgba(0, 0, 0, 0.35),
+                inset 0 6px 12px rgba(255, 255, 255, 0.25),
+                0 8px 24px rgba(0, 0, 0, 0.4);
             position: relative;
         }
 
@@ -412,36 +489,27 @@
             left: 22%;
             width: 35%;
             height: 22%;
-            background: rgba(255,255,255,0.45);
+            background: rgba(255, 255, 255, 0.45);
             border-radius: 50%;
             filter: blur(3px);
         }
 
         .modal-title h2 {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 2rem;
+            font-family: 'Cormorant Garamond', Palatino, Georgia, serif;
+            font-size: clamp(1.55rem, 6.5vw, 2rem);
             font-weight: 600;
             color: var(--text-primary);
             line-height: 1.1;
-            margin-bottom: 0.5rem;
-        }
-
-        .modal-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-size: 0.75rem;
-            font-weight: 500;
-            padding: 0.35rem 0.75rem;
-            border-radius: 100px;
+            margin-bottom: 0.45rem;
+            text-wrap: balance;
         }
 
         .modal-content {
-            padding: 1.5rem;
+            padding: 1.2rem 1.15rem 1.4rem;
         }
 
         .modal-section {
-            margin-bottom: 1.75rem;
+            margin-bottom: 1.45rem;
         }
 
         .modal-section:last-child {
@@ -449,13 +517,13 @@
         }
 
         .modal-section h3 {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', system-ui, sans-serif;
             font-size: 0.7rem;
             font-weight: 600;
             color: var(--gold);
             letter-spacing: 0.15em;
             text-transform: uppercase;
-            margin-bottom: 1rem;
+            margin-bottom: 0.85rem;
             display: flex;
             align-items: center;
             gap: 0.5rem;
@@ -467,43 +535,50 @@
 
         .ingredients-list li {
             display: flex;
-            align-items: center;
-            gap: 0.875rem;
-            padding: 0.75rem 1rem;
+            align-items: flex-start;
+            gap: 0.85rem;
+            padding: 0.72rem 0.95rem;
             background: rgba(255, 255, 255, 0.03);
             border-radius: 0.75rem;
-            margin-bottom: 0.5rem;
-            font-size: 0.95rem;
+            margin-bottom: 0.45rem;
+            font-size: 0.98rem;
             color: var(--text-primary);
             border: 1px solid rgba(255, 255, 255, 0.03);
+            line-height: 1.35;
         }
 
         .ingredients-list li::before {
             content: '';
             width: 6px;
             height: 6px;
+            margin-top: 0.48rem;
             background: var(--gold);
             border-radius: 50%;
             flex-shrink: 0;
         }
 
-        .instructions {
-            font-size: 0.95rem;
-            line-height: 1.7;
-            color: var(--text-secondary);
-            padding: 1.25rem;
+        .instructions,
+        .garnish-line {
+            font-size: 0.98rem;
+            line-height: 1.65;
+            color: #d5d5d5;
+            padding: 1rem 1.05rem;
             background: rgba(255, 255, 255, 0.02);
             border-radius: 0.75rem;
             border: 1px solid rgba(255, 255, 255, 0.03);
         }
 
+        .garnish-line {
+            color: var(--text-primary);
+        }
+
         .tip-box {
-            margin-top: 1rem;
-            padding: 1rem;
+            padding: 0.95rem 1rem;
             background: rgba(212, 168, 83, 0.1);
             border: 1px solid rgba(212, 168, 83, 0.2);
             border-radius: 0.75rem;
-            font-size: 0.85rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
             color: var(--gold-light);
         }
 
@@ -515,12 +590,10 @@
             letter-spacing: 0.1em;
         }
 
-        /* Hidden state for cards */
-        .drink-card.hidden {
+        .hidden {
             display: none;
         }
 
-        /* Scrollbar styling */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -534,17 +607,58 @@
             border-radius: 3px;
         }
 
-        /* Safe area padding for notched devices */
+        @media (min-width: 480px) {
+            header {
+                padding: 1.45rem 1.25rem 1.15rem;
+            }
+
+            .tagline {
+                font-size: 1.22rem;
+                max-width: 26rem;
+            }
+
+            .filter-btn {
+                padding: 0.6rem 1.25rem;
+            }
+        }
+
+        @media (min-width: 760px) {
+            .drinks-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .card-title h3 {
+                font-size: 1.45rem;
+            }
+
+            main {
+                padding-top: 1.4rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .drink-card,
+            .modal,
+            .modal-overlay,
+            .filter-btn,
+            .close-btn {
+                animation: none;
+                transition: none;
+            }
+        }
+
         @supports (padding: max(0px)) {
             header {
-                padding-top: max(1.5rem, env(safe-area-inset-top));
-                padding-left: max(1.25rem, env(safe-area-inset-left));
-                padding-right: max(1.25rem, env(safe-area-inset-right));
+                padding-top: max(1.2rem, env(safe-area-inset-top));
+                padding-left: max(0.9rem, env(safe-area-inset-left));
+                padding-right: max(0.9rem, env(safe-area-inset-right));
             }
+
             main {
-                padding-left: max(1.25rem, env(safe-area-inset-left));
-                padding-right: max(1.25rem, env(safe-area-inset-right));
-                padding-bottom: max(3rem, env(safe-area-inset-bottom));
+                padding-left: max(1rem, env(safe-area-inset-left));
+                padding-right: max(1rem, env(safe-area-inset-right));
+                padding-bottom: max(2.75rem, env(safe-area-inset-bottom));
             }
         }
     </style>
@@ -552,53 +666,102 @@
 <body>
     <header>
         <div class="logo">
-            <h1>Drinklista</h1>
-            <span>Hemmabar Special</span>
+            <h1>Mias Cocktail Club</h1>
+            <p class="tagline" lang="en">Drink pretty, laugh loudly <br>... leave with <span class="shiny">something shiny</span></p>
         </div>
-        <div class="filters">
-            <button class="filter-btn active" data-filter="all">Alla</button>
-            <button class="filter-btn" data-filter="sour">Sours</button>
-            <button class="filter-btn" data-filter="tropical">Tropiska</button>
-            <button class="filter-btn" data-filter="coffee">Kaffe</button>
+        <div class="filters" role="group" aria-label="Filtrera menyn">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">Alla</button>
+            <button class="filter-btn" type="button" data-filter="signature" aria-pressed="false">Signatur</button>
+            <button class="filter-btn" type="button" data-filter="classic" aria-pressed="false">Klassiker</button>
         </div>
     </header>
 
     <main>
-        <div class="drinks-grid" id="drinksGrid"></div>
+        <noscript>
+            <p class="noscript">Slå på JavaScript för att se drinkarna.</p>
+        </noscript>
+
+        <section class="menu-section" id="signatureSection" aria-labelledby="signatureHeading">
+            <h2 class="section-label" id="signatureHeading">Signatur</h2>
+            <div class="drinks-grid" id="signatureGrid"></div>
+        </section>
+
+        <div class="poster-divider" id="posterDivider" aria-hidden="true">
+            <svg viewBox="0 0 320 48" fill="none">
+                <path d="M8 30C52 8 86 8 118 28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path d="M202 28C234 8 268 8 312 30" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <path fill="currentColor" d="M160 10.2l2.15 6.15h6.5l-5.25 3.82 2 6.18-5.4-3.9-5.4 3.9 2-6.18-5.25-3.82h6.5z"/>
+            </svg>
+        </div>
+
+        <section class="menu-section" id="classicSection" aria-labelledby="classicHeading">
+            <h2 class="section-label" id="classicHeading">Klassiker</h2>
+            <div class="drinks-grid" id="classicGrid"></div>
+        </section>
+
+        <section class="bar-section" aria-labelledby="barHeading">
+            <div class="bar-heading">
+                <h2 id="barHeading">I baren</h2>
+                <svg class="bar-glass" viewBox="0 0 64 72" aria-hidden="true">
+                    <path fill="currentColor" d="M4 6h56L32 42 4 6z"/>
+                    <path fill="currentColor" d="M29 42h6v16h-6z"/>
+                    <path fill="currentColor" d="M16 58h32a2 2 0 0 1 0 4H16a2 2 0 0 1 0-4z"/>
+                </svg>
+            </div>
+            <ul class="bar-list">
+                <li><span class="bar-dot" style="background:#9a3048"></span>Vin</li>
+                <li><span class="bar-dot" style="background:#e6d7a2"></span>Bubbel</li>
+                <li><span class="bar-dot" style="background:#c47a28"></span>Öl</li>
+                <li><span class="bar-dot" style="background:#d7a24a"></span>Cider</li>
+                <li><span class="bar-dot" style="background:#8eb8c9"></span>Alkoholfritt</li>
+            </ul>
+        </section>
     </main>
 
-    <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalName" inert>
         <div class="modal" id="modal">
             <div class="modal-header">
-                <button class="close-btn" id="closeBtn">&times;</button>
+                <button class="close-btn" id="closeBtn" type="button" aria-label="Stäng">&times;</button>
                 <div class="modal-drink-info">
                     <div class="modal-drink-color" id="modalColor"></div>
                     <div class="modal-title">
                         <h2 id="modalName"></h2>
-                        <span class="modal-badge" id="modalBadge"></span>
+                        <span class="category-badge" id="modalBadge"></span>
                     </div>
                 </div>
             </div>
             <div class="modal-content">
                 <div class="modal-section">
                     <h3>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
                         </svg>
-                        Ingredienser
+                        <span id="ingredientsHeading">Ingredienser</span>
                     </h3>
                     <ul class="ingredients-list" id="modalIngredients"></ul>
+                    <p class="instructions" id="modalFreestyle" hidden></p>
                 </div>
                 <div class="modal-section">
                     <h3>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <circle cx="12" cy="12" r="10"/>
                             <path d="M12 6v6l4 2"/>
                         </svg>
                         Instruktioner
                     </h3>
                     <p class="instructions" id="modalInstructions"></p>
-                    <div class="tip-box" id="modalTip" style="display: none;">
+                </div>
+                <div class="modal-section" id="garnishSection">
+                    <h3>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2.2l1.7 5.1h5.4l-4.4 3.2 1.7 5.2L12 12.6 7.6 15.7l1.7-5.2L4.9 7.3h5.4z"/>
+                        </svg>
+                        Garnering
+                    </h3>
+                    <p class="garnish-line" id="modalGarnish"></p>
+                </div>
+                <div class="modal-section" id="tipSection">
+                    <div class="tip-box" id="modalTip">
                         <strong>💡 Tips</strong>
                         <span id="modalTipText"></span>
                     </div>
@@ -611,208 +774,261 @@
         const drinks = [
             {
                 id: 1,
-                name: "Whiskey Sour",
-                ingredients: ["4 cl Whiskey", "3 cl Färskpressad citron", "2 cl Sockerlag", "1 Äggvita"],
-                instructions: "Dry shake (utan is) alla ingredienser i 15 sekunder för att skumma äggvitan. Tillsätt is och skaka kraftigt igen. Sila upp i ett rocks-glas med is. Garnera med en citrontwist och eventuellt några droppar Angostura.",
-                tip: "Dry shake är nyckeln till det där krämiga skummet på toppen!",
-                category: "sour",
-                categoryLabel: "Sour",
-                color: "#d4a574"
+                name: "Blushing Bitch",
+                ingredients: ["4 cl Koskenkorva Rabarber", "3 cl Färskpressad citron", "1 cl Sockerlag", "Färsk mynta", "1 Äggvita"],
+                instructions: "Muddla mynta lätt i shakern. Dry shake alla ingredienser utan is. Tillsätt is och skaka kraftigt. Dubbelstrain upp i ett kylt glas. Garnera med ett myntablad.",
+                garnish: "Myntablad",
+                tip: "Koskenkorva Rabarber ger en härlig svensk sommarsmak!",
+                category: "signature",
+                categoryLabel: "Rabarber",
+                color: "#e7a0b4"
             },
             {
                 id: 2,
-                name: "Rabarber Blast",
-                ingredients: ["4 cl Koskenkorva Rabarber", "3 cl Färskpressad citron", "1 cl Sockerlag", "Färsk mynta", "1 Äggvita"],
-                instructions: "Muddla mynta lätt i shakern. Dry shake alla ingredienser utan is. Tillsätt is och skaka kraftigt. Dubbelstrain upp i ett kylt glas. Garnera med ett myntablad.",
-                tip: "Koskenkorva Rabarber ger en härlig svensk sommarsmak!",
-                category: "sour",
-                categoryLabel: "Sour",
-                color: "#e8a4b8"
+                name: "Catch Me If You Can",
+                ingredients: ["6 cl Passoa", "4 cl Citronjuice", "2 cl Sockerlag", "2 cl Äggvita"],
+                instructions: "Dry shake (utan is) alla ingredienser i cirka 15 sekunder så äggvitan skummar. Tillsätt is och skaka kraftigt igen. Sila upp i ett kylt glas.",
+                garnish: "En halv passionsfrukt",
+                tip: "Passoa är redan söt. Smaka av innan du häller på mer sockerlag.",
+                category: "signature",
+                categoryLabel: "Passionsfrukt",
+                color: "#f08a2a"
             },
             {
                 id: 3,
-                name: "Gula Skatten",
-                ingredients: ["4 cl Passoa", "2 cl Vit rom", "Wildmix Gula Skatten"],
-                instructions: "Häll Passoa och vit rom i ett highballglas med is. Fyll på med Wildmix Gula Skatten. Rör om försiktigt. Garnera med en passionsfrukthalva.",
-                category: "tropical",
-                categoryLabel: "Tropisk",
-                color: "#f5c542"
+                name: "The Shiny Thief",
+                ingredients: ["5 cl Gin", "3 cl Grapefruktjuice", "2 cl Sockerlag", "2 cl Äggvita (1 äggvita)"],
+                instructions: "Dry shake (utan is) alla ingredienser tills äggvitan skummar. Tillsätt is, skaka kraftigt och sila upp i ett kylt glas.",
+                garnish: "En tunn skiva grapefrukt",
+                tip: "Färsk grapefruktjuice ger finare beska, men flaskjuice fungerar på festen.",
+                category: "signature",
+                categoryLabel: "Grapefrukt",
+                color: "#f0717a"
             },
             {
                 id: 4,
-                name: "Di Saronno Apple Sour",
-                ingredients: ["2 cl Disaronno", "3 cl Gin", "3 cl Färskpressad citron", "1 cl Äggvita", "2 cl Äppellag"],
-                instructions: "Gör äppellag genom att blanda 1/2 äppelmust och 1/2 sockerlag. Dry shake alla ingredienser utan is. Tillsätt is och skaka kraftigt. Sila upp i ett kylt glas. Serveras kallt.",
-                tip: "Äppellagen kan göras i förväg och förvaras i kylen.",
-                category: "sour",
-                categoryLabel: "Sour",
-                color: "#a8c686"
+                name: "Outsider",
+                ingredients: ["4 cl Midori", "2 cl Vodka", "2 cl Citronjuice", "6 cl Sprite"],
+                instructions: "Skaka Midori, vodka och citronjuice med is. Sila upp i ett högt glas med is och toppa med 6 cl Sprite.",
+                garnish: "En limeklyfta",
+                tip: "Häll i Sprite sist, annars försvinner bubblorna.",
+                category: "signature",
+                categoryLabel: "Melon",
+                color: "#3cba62"
             },
             {
                 id: 5,
-                name: "Dr Alban",
-                ingredients: ["6 cl Kokoslikör (Malibu)", "6 cl Ananasjuice", "6 cl Apelsinjuice", "1 cl Grenadine"],
-                instructions: "Fyll ett highballglas med is. Häll i kokoslikör, ananasjuice och apelsinjuice. Rör om. Häll grenadine försiktigt längs glasets insida så den sjunker till botten och skapar en gradient. Garnera med en ananasskiva.",
-                tip: "Grenadinen skapar den ikoniska solnedgångseffekten!",
-                category: "tropical",
-                categoryLabel: "Tropisk",
-                color: "#ff6b4a"
+                name: "Päronad",
+                ingredients: ["4 cl Vodka", "ca 8 cl Päron-drinkmix", "ca 3 cl Bubbel eller Sprite"],
+                instructions: "Fyll ett högt glas med is. Häll i vodka och päron-drinkmix och rör om. Toppa med lite bubbel eller Sprite. Det spelar ingen roll vilket.",
+                garnish: "En tunn skiva päron",
+                tip: "Med bubbel blir den torrare, med Sprite sötare.",
+                category: "signature",
+                categoryLabel: "Päron",
+                color: "#c6c85a"
             },
             {
                 id: 6,
-                name: "Vasaloppet",
-                ingredients: ["10 cl Amaretto", "6 cl Citronsaft", "6 cl Blåbärssockerlag"],
-                instructions: "Gör blåbärssockerlag: koka 1 dl socker, 1 dl vatten och 2 dl frysta blåbär tills det tjocknar. Sila och låt svalna. Skaka alla ingredienser med is. Sila upp i ett glas med krossad is. Garnera med frysta blåbär.",
-                tip: "Blåbärssockerlaget håller sig i kylen i 2 veckor.",
-                category: "sour",
-                categoryLabel: "Sour",
-                color: "#4a3b8c"
+                name: "GT",
+                ingredients: ["4 cl Gin", "12 cl Tonicvatten"],
+                instructions: "Fyll ett högt glas med is. Häll i ginen, toppa med tonicvatten och rör försiktigt en gång.",
+                garnish: "En limeklyfta",
+                tip: "Rör bara en gång så kolsyran håller.",
+                category: "classic",
+                categoryLabel: "Klassiker",
+                color: "#9ecfc4"
             },
             {
                 id: 7,
-                name: "Sven-Görans Espressomartini",
-                ingredients: ["3 cl Vodka", "3 cl Kahlúa", "6 cl Färskt espressokaffe"],
-                instructions: "Kyl ett martiniglas. Brygga espresso och låt svalna något. Skaka vodka, Kahlúa och espresso kraftigt med is i 15-20 sekunder. Dubbelstrain upp i det kylda glaset. Garnera med tre kaffebönor.",
-                tip: "Nyckel till det perfekta skummet: skaka länge och hårt med nybryggd espresso!",
-                category: "coffee",
-                categoryLabel: "Kaffe",
-                color: "#3d2314"
+                name: "Mojito",
+                ingredients: ["5 cl Vit rom", "3 cl Färskpressad lime", "2 cl Sockerlag", "8 Myntablad", "ca 10 cl Sodavatten"],
+                instructions: "Lägg mynta och sockerlag i glaset och muddla lätt, bara tills det doftar. Tillsätt lime och rom, fyll med krossad is och toppa med sodavatten. Rör försiktigt.",
+                garnish: "En myntakvist",
+                tip: "Muddla inte sönder myntan. Den blir besk.",
+                category: "classic",
+                categoryLabel: "Klassiker",
+                color: "#1f9a68"
+            },
+            {
+                id: 8,
+                name: "Redbull Vodka",
+                ingredients: ["4 cl Vodka", "12 cl Redbull"],
+                instructions: "Fyll ett högt glas med is. Häll i vodkan, toppa med Redbull och rör försiktigt.",
+                garnish: "En limeklyfta",
+                tip: "Redbull är söt nog. En liten burk räcker till två glas.",
+                category: "classic",
+                categoryLabel: "Klassiker",
+                color: "#2f62e0"
+            },
+            {
+                id: 9,
+                name: "Gör din grej",
+                ingredients: [],
+                cardLine: "Inget fast recept. Blanda det du är sugen på.",
+                freestyleNote: "Inget fast recept. Allt som finns i baren är tillåtet.",
+                instructions: "Välj en sprit du gillar och en smak ur baren. Blanda den kort eller lång. Inga mått att följa.",
+                tip: "Säg vad du gillar om du vill ha ett förslag. Annars: gör din grej.",
+                category: "classic",
+                categoryLabel: "Fri stil",
+                color: "#d4a853",
+                freestyle: true
             }
         ];
 
-        // DOM Elements
-        const drinksGrid = document.getElementById('drinksGrid');
+        const signatureGrid = document.getElementById('signatureGrid');
+        const classicGrid = document.getElementById('classicGrid');
+        const signatureSection = document.getElementById('signatureSection');
+        const classicSection = document.getElementById('classicSection');
+        const posterDivider = document.getElementById('posterDivider');
         const modalOverlay = document.getElementById('modalOverlay');
         const modal = document.getElementById('modal');
         const closeBtn = document.getElementById('closeBtn');
         const filterBtns = document.querySelectorAll('.filter-btn');
 
-        // Get badge class
-        function getBadgeClass(category) {
-            const classes = {
-                sour: 'badge-sour',
-                tropical: 'badge-tropical',
-                coffee: 'badge-coffee',
-                classic: 'badge-classic'
-            };
-            return classes[category] || 'badge-classic';
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[ch]);
         }
 
-        // Get filter button active class
-        function getActiveClass(filter) {
-            const classes = {
-                sour: 'active-sour',
-                tropical: 'active-tropical',
-                coffee: 'active-coffee'
-            };
-            return classes[filter] || 'active';
+        function cssColor(color) {
+            return /^#[0-9a-fA-F]{6}$/.test(color) ? color : '#d4a853';
         }
 
-        // Render drinks
-        function renderDrinks() {
-            drinksGrid.innerHTML = drinks.map(drink => `
-                <div class="drink-card" data-id="${drink.id}" data-category="${drink.category}" style="--card-accent: ${drink.color}">
+        function cardMarkup(drink, index) {
+            const color = cssColor(drink.color);
+            const summary = drink.cardLine || drink.ingredients.join(', ');
+            const freestyleClass = drink.freestyle ? ' freestyle' : '';
+            return `
+                <div class="drink-card${freestyleClass}" data-id="${drink.id}" data-category="${drink.category}" role="button" tabindex="0" aria-label="${escapeHtml(drink.name)}, visa recept" style="--card-accent: ${color}; --i: ${index}">
                     <div class="card-header">
-                        <div class="drink-color" style="background: ${drink.color}"></div>
+                        <div class="drink-color" style="background: ${color}"></div>
                         <div class="card-title">
-                            <h2>${drink.name}</h2>
-                            <span class="category-badge ${getBadgeClass(drink.category)}">${drink.categoryLabel}</span>
+                            <h3>${escapeHtml(drink.name)}</h3>
+                            <span class="category-badge" style="--badge-color: ${color}">${escapeHtml(drink.categoryLabel)}</span>
                         </div>
                     </div>
-                    <p class="card-ingredients">${drink.ingredients.join(', ')}</p>
+                    <p class="card-ingredients">${escapeHtml(summary)}</p>
                 </div>
-            `).join('');
+            `;
+        }
 
-            // Add click listeners
-            document.querySelectorAll('.drink-card').forEach(card => {
-                card.addEventListener('click', () => openModal(parseInt(card.dataset.id)));
+        function bindCards(container) {
+            container.querySelectorAll('.drink-card').forEach((card) => {
+                const open = () => openModal(Number(card.dataset.id));
+                card.addEventListener('click', open);
+                card.addEventListener('keydown', (event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        open();
+                    }
+                });
             });
         }
 
-        // Get modal badge style
-        function getModalBadgeStyle(category) {
-            const styles = {
-                sour: 'background: #f59e0b; color: white;',
-                tropical: 'background: #ec4899; color: white;',
-                coffee: 'background: #78350f; color: white;',
-                classic: 'background: var(--gold); color: var(--bg-primary);'
-            };
-            return styles[category] || styles.classic;
+        function renderDrinks() {
+            const signatures = drinks.filter((drink) => drink.category === 'signature');
+            const classics = drinks.filter((drink) => drink.category === 'classic');
+            signatureGrid.innerHTML = signatures.map((drink, index) => cardMarkup(drink, index)).join('');
+            classicGrid.innerHTML = classics.map((drink, index) => cardMarkup(drink, signatures.length + index)).join('');
+            bindCards(signatureGrid);
+            bindCards(classicGrid);
         }
 
-        // Open modal
         function openModal(drinkId) {
-            const drink = drinks.find(d => d.id === drinkId);
+            const drink = drinks.find((item) => item.id === drinkId);
             if (!drink) return;
 
-            document.getElementById('modalColor').style.background = drink.color;
+            const color = cssColor(drink.color);
+            document.getElementById('modalColor').style.background = color;
             document.getElementById('modalName').textContent = drink.name;
-            
+
             const badge = document.getElementById('modalBadge');
             badge.textContent = drink.categoryLabel;
-            badge.style.cssText = getModalBadgeStyle(drink.category);
-            
-            document.getElementById('modalIngredients').innerHTML = drink.ingredients.map(ing => `<li>${ing}</li>`).join('');
-            document.getElementById('modalInstructions').textContent = drink.instructions;
-            
-            const tipBox = document.getElementById('modalTip');
-            const tipText = document.getElementById('modalTipText');
-            if (drink.tip) {
-                tipText.textContent = drink.tip;
-                tipBox.style.display = 'block';
+            badge.style.setProperty('--badge-color', color);
+
+            const heading = document.getElementById('ingredientsHeading');
+            const list = document.getElementById('modalIngredients');
+            const freestyle = document.getElementById('modalFreestyle');
+            if (drink.freestyle) {
+                heading.textContent = 'Upplägg';
+                list.innerHTML = '';
+                list.hidden = true;
+                list.classList.add('hidden');
+                freestyle.hidden = false;
+                freestyle.textContent = drink.freestyleNote;
             } else {
-                tipBox.style.display = 'none';
+                heading.textContent = 'Ingredienser';
+                list.hidden = false;
+                list.classList.remove('hidden');
+                freestyle.hidden = true;
+                list.innerHTML = drink.ingredients.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
             }
-            
-            modal.style.setProperty('--modal-accent', drink.color);
+
+            document.getElementById('modalInstructions').textContent = drink.instructions;
+
+            const garnishSection = document.getElementById('garnishSection');
+            if (drink.garnish) {
+                garnishSection.classList.remove('hidden');
+                document.getElementById('modalGarnish').textContent = drink.garnish;
+            } else {
+                garnishSection.classList.add('hidden');
+            }
+
+            const tipSection = document.getElementById('tipSection');
+            if (drink.tip) {
+                tipSection.classList.remove('hidden');
+                document.getElementById('modalTipText').textContent = drink.tip;
+            } else {
+                tipSection.classList.add('hidden');
+            }
+
+            modal.style.setProperty('--modal-accent', color);
+            modal.scrollTop = 0;
             modalOverlay.classList.add('active');
+            modalOverlay.setAttribute('aria-hidden', 'false');
+            modalOverlay.inert = false;
             document.body.style.overflow = 'hidden';
         }
 
-        // Close modal
         function closeModal() {
             modalOverlay.classList.remove('active');
+            modalOverlay.setAttribute('aria-hidden', 'true');
+            modalOverlay.inert = true;
             document.body.style.overflow = '';
         }
 
-        // Filter drinks
         function filterDrinks(filter) {
-            document.querySelectorAll('.drink-card').forEach(card => {
-                const category = card.dataset.category;
-                
-                if (filter === 'all') {
-                    card.classList.remove('hidden');
-                } else {
-                    card.classList.toggle('hidden', category !== filter);
-                }
-            });
+            signatureSection.classList.toggle('hidden', filter === 'classic');
+            classicSection.classList.toggle('hidden', filter === 'signature');
+            posterDivider.classList.toggle('hidden', filter !== 'all');
         }
 
-        // Event listeners
         closeBtn.addEventListener('click', closeModal);
-        modalOverlay.addEventListener('click', (e) => {
-            if (e.target === modalOverlay) closeModal();
+        modalOverlay.addEventListener('click', (event) => {
+            if (event.target === modalOverlay) closeModal();
         });
 
-        filterBtns.forEach(btn => {
+        filterBtns.forEach((btn) => {
             btn.addEventListener('click', () => {
-                filterBtns.forEach(b => {
-                    b.classList.remove('active', 'active-sour', 'active-tropical', 'active-coffee');
+                filterBtns.forEach((item) => {
+                    item.classList.remove('active');
+                    item.setAttribute('aria-pressed', 'false');
                 });
-                
-                const filter = btn.dataset.filter;
-                btn.classList.add(getActiveClass(filter));
-                
-                filterDrinks(filter);
+                btn.classList.add('active');
+                btn.setAttribute('aria-pressed', 'true');
+                filterDrinks(btn.dataset.filter);
             });
         });
 
-        // Keyboard support
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') closeModal();
         });
 
-        // Initialize
         renderDrinks();
     </script>
 </body>
